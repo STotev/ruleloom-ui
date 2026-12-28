@@ -1,0 +1,638 @@
+{
+  "timeZone": "UTC",
+  "events": [
+    {
+      "eventType": "OrderPlaced",
+      "scope": "orders",
+      "label": "Order placed",
+      "fields": [
+        {
+          "name": "number",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "required": true,
+          "enumValues": [
+            "AwaitingPayment",
+            "Paid",
+            "Shipped"
+          ],
+          "fields": []
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "itemCount",
+          "type": "integer",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "paymentDueAt",
+          "type": "dateTime",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "customer",
+          "type": "object",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "name",
+              "type": "string",
+              "nullable": false,
+              "required": true,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "nullable": false,
+              "required": true,
+              "enumValues": [],
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "name": "customer",
+          "label": "Customer",
+          "provider": "customer",
+          "referencedBy": "customer.email",
+          "schema": {
+            "name": "customer",
+            "label": "Customer",
+            "description": "The customer's loyalty profile.",
+            "isCollection": false,
+            "fields": [
+              {
+                "name": "name",
+                "type": "string",
+                "nullable": false,
+                "required": true,
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "email",
+                "type": "string",
+                "nullable": false,
+                "required": true,
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "tier",
+                "type": "string",
+                "nullable": false,
+                "required": true,
+                "label": "Loyalty tier",
+                "description": "bronze, silver or gold",
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "memberSince",
+                "type": "date",
+                "nullable": false,
+                "required": true,
+                "label": "Member since",
+                "enumValues": [],
+                "fields": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "orderHistory",
+          "label": "Earlier orders",
+          "provider": "orderHistory",
+          "referencedBy": "customer.email",
+          "schema": {
+            "name": "orderHistory",
+            "isCollection": true,
+            "fields": [
+              {
+                "name": "number",
+                "type": "string",
+                "nullable": false,
+                "required": true,
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "total",
+                "type": "number",
+                "nullable": false,
+                "required": true,
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "placedOn",
+                "type": "date",
+                "nullable": false,
+                "required": true,
+                "enumValues": [],
+                "fields": []
+              }
+            ]
+          }
+        }
+      ],
+      "subject": {
+        "identity": "number",
+        "provider": "order"
+      },
+      "incompatibleChanges": []
+    },
+    {
+      "eventType": "OrderUpdated",
+      "scope": "orders",
+      "label": "Order updated",
+      "fields": [
+        {
+          "name": "number",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "required": true,
+          "enumValues": [
+            "AwaitingPayment",
+            "Paid",
+            "Shipped"
+          ],
+          "fields": []
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "itemCount",
+          "type": "integer",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "paymentDueAt",
+          "type": "dateTime",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "customer",
+          "type": "object",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "name",
+              "type": "string",
+              "nullable": false,
+              "required": true,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "nullable": false,
+              "required": true,
+              "enumValues": [],
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "name": "customer",
+          "label": "Customer",
+          "provider": "customer",
+          "referencedBy": "customer.email",
+          "schema": {
+            "name": "customer",
+            "label": "Customer",
+            "description": "The customer's loyalty profile.",
+            "isCollection": false,
+            "fields": [
+              {
+                "name": "name",
+                "type": "string",
+                "nullable": false,
+                "required": true,
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "email",
+                "type": "string",
+                "nullable": false,
+                "required": true,
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "tier",
+                "type": "string",
+                "nullable": false,
+                "required": true,
+                "label": "Loyalty tier",
+                "description": "bronze, silver or gold",
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "memberSince",
+                "type": "date",
+                "nullable": false,
+                "required": true,
+                "label": "Member since",
+                "enumValues": [],
+                "fields": []
+              }
+            ]
+          }
+        }
+      ],
+      "subject": {
+        "identity": "number",
+        "provider": "order"
+      },
+      "incompatibleChanges": []
+    }
+  ],
+  "contexts": [
+    {
+      "name": "order",
+      "isCollection": false,
+      "fields": [
+        {
+          "name": "number",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "required": true,
+          "enumValues": [
+            "AwaitingPayment",
+            "Paid",
+            "Shipped"
+          ],
+          "fields": []
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "itemCount",
+          "type": "integer",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "paymentDueAt",
+          "type": "dateTime",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "customer",
+          "type": "object",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "name",
+              "type": "string",
+              "nullable": false,
+              "required": true,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "nullable": false,
+              "required": true,
+              "enumValues": [],
+              "fields": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "customer",
+      "label": "Customer",
+      "description": "The customer's loyalty profile.",
+      "isCollection": false,
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "tier",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "label": "Loyalty tier",
+          "description": "bronze, silver or gold",
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "memberSince",
+          "type": "date",
+          "nullable": false,
+          "required": true,
+          "label": "Member since",
+          "enumValues": [],
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "orderHistory",
+      "isCollection": true,
+      "fields": [
+        {
+          "name": "number",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "placedOn",
+          "type": "date",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "name": "current",
+      "label": "Current state",
+      "description": "The event's subject as it is now. Paths without a '$' read it too.",
+      "hasPreviousState": true
+    },
+    {
+      "name": "previous",
+      "label": "Previous state",
+      "description": "The event's subject before the change; null when the event has no previous state.",
+      "hasPreviousState": true
+    },
+    {
+      "name": "event",
+      "label": "Event envelope",
+      "description": "The event's id, subject, source, time and metadata.",
+      "hasPreviousState": false,
+      "fields": [
+        {
+          "name": "eventType",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "tenant",
+          "type": "string",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "eventId",
+          "type": "string",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "occurredAt",
+          "type": "dateTime",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "metadata",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "operators": [
+    {
+      "name": "eq",
+      "label": "equals",
+      "description": "True when the two operands are equal: numbers by value, dates as instants, text exactly.",
+      "minOperands": 2,
+      "maxOperands": 2
+    },
+    {
+      "name": "changed",
+      "label": "changed",
+      "description": "True when the path's value differs between the previous and the current state; false when the event has no previous state.",
+      "minOperands": 1,
+      "maxOperands": 1
+    },
+    {
+      "name": "and",
+      "label": "all of",
+      "description": "True when every operand is true.",
+      "minOperands": 1
+    },
+    {
+      "name": "or",
+      "label": "any of",
+      "description": "True when at least one operand is true.",
+      "minOperands": 1
+    },
+    {
+      "name": "not",
+      "label": "not",
+      "description": "True when the operand is false.",
+      "minOperands": 1,
+      "maxOperands": 1
+    },
+    {
+      "name": "gt",
+      "label": "greater than",
+      "description": "True when the first operand is greater than the second.",
+      "minOperands": 2,
+      "maxOperands": 2
+    },
+    {
+      "name": "gte",
+      "label": "greater than or equal to",
+      "description": "True when the first operand is greater than or equal to the second.",
+      "minOperands": 2,
+      "maxOperands": 2
+    },
+    {
+      "name": "lt",
+      "label": "less than",
+      "description": "True when the first operand is less than the second.",
+      "minOperands": 2,
+      "maxOperands": 2
+    },
+    {
+      "name": "lte",
+      "label": "less than or equal to",
+      "description": "True when the first operand is less than or equal to the second.",
+      "minOperands": 2,
+      "maxOperands": 2
+    }
+  ],
+  "actions": [
+    {
+      "name": "loyalty-check",
+      "label": "Loyalty check",
+      "description": "Reports the customer's earlier orders: how many and their total."
+    },
+    {
+      "name": "send-email",
+      "label": "Send email",
+      "description": "Emails a recipient, usually an address from the order or the customer's profile.",
+      "parameters": [
+        {
+          "name": "to",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "label": "Recipient",
+          "description": "The email address; pick a path such as Customer.Email.",
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "label": "Subject",
+          "enumValues": [],
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "problems": []
+}

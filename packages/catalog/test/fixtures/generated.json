@@ -1,0 +1,393 @@
+{
+  "formatVersion": 1,
+  "timeZone": "Europe/Sofia",
+  "events": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "x-ruleloom-event": "TicketOpened",
+      "title": "Ticket opened",
+      "description": "Someone opened a ticket.",
+      "deprecated": true,
+      "x-ruleloom-deprecation-reason": "Use TicketCreated",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "deprecated": true,
+          "x-ruleloom-deprecation-reason": "Excludes tax",
+          "x-ruleloom-replaced-by": "grossAmount"
+        },
+        "grossAmount": {
+          "type": "number"
+        },
+        "votes": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "Low",
+            "High"
+          ],
+          "title": "Severity",
+          "description": "How bad it is."
+        },
+        "previousSeverity": {
+          "enum": [
+            "Low",
+            "High",
+            null
+          ]
+        },
+        "openedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dueOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "time"
+        },
+        "correlation": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "urgent": {
+          "type": "boolean"
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "country": {
+              "type": "string"
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "title": "Where from"
+        },
+        "destination": {
+          "type": "object",
+          "properties": {
+            "country": {
+              "type": "string"
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "ownerEmail": {
+          "type": "string"
+        },
+        "plan": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "steps": {
+                    "$ref": "#/properties/plan/properties/steps"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "extra": true
+      },
+      "required": [
+        "id"
+      ],
+      "x-ruleloom-contexts": {
+        "owner": {
+          "title": "Owner",
+          "description": "Who handles it.",
+          "x-ruleloom-provider": "person",
+          "x-ruleloom-referenced-by": "ownerEmail"
+        },
+        "watchers": {
+          "x-ruleloom-provider": "watchers"
+        },
+        "site": {
+          "x-ruleloom-provider": "crm",
+          "x-ruleloom-referenced-by": {
+            "country": "origin.country",
+            "city": "origin.city"
+          }
+        }
+      },
+      "x-ruleloom-subject": {
+        "x-ruleloom-identity": {
+          "id": "id",
+          "correlation": "correlation"
+        }
+      },
+      "x-ruleloom-scope": "tickets",
+      "x-ruleloom-source": "tickets-service",
+      "x-ruleloom-published-at": "2026-12-08T09:30:00.0000000+00:00",
+      "x-ruleloom-incompatible-changes": [
+        {
+          "path": "cost",
+          "from": "number",
+          "source": "tickets-service",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "votes",
+          "from": "integer",
+          "to": "string",
+          "source": "tickets-service",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "site",
+          "from": "object",
+          "source": "tickets-service",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "site.country",
+          "from": "string",
+          "source": "tickets-service",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "site.city",
+          "from": "string",
+          "source": "tickets-service",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        }
+      ]
+    },
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "x-ruleloom-event": "TicketClosed",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "votes": {
+          "type": "integer"
+        },
+        "site": {
+          "type": "object",
+          "properties": {
+            "country": {
+              "type": "string"
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "ownerEmail": {
+          "type": "string"
+        }
+      },
+      "x-ruleloom-scope": "tickets",
+      "x-ruleloom-source": "tickets-service",
+      "x-ruleloom-published-at": "2026-12-01T09:30:00.0000000+00:00",
+      "x-ruleloom-removed-at": "2026-12-08T09:30:00.0000000+00:00"
+    },
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "x-ruleloom-event": "PayloadReceived",
+      "type": "object",
+      "properties": {
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "enum": [
+                "NaN",
+                "Infinity",
+                "-Infinity"
+              ]
+            }
+          ]
+        },
+        "quantity": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "pattern": "^-?(?:0|[1-9]\\d*)$"
+        },
+        "data": true,
+        "a/b~c": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "steps": {
+                    "$ref": "#/properties/a~1b~0c/properties/steps"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "x-ruleloom-context": "person",
+      "title": "Person",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "title": "Email"
+        },
+        "birthday": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "deprecated": true,
+          "x-ruleloom-deprecation-reason": "Not kept any more"
+        },
+        "manager": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "birthday": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "manager": {
+              "$ref": "#/properties/manager"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "x-ruleloom-context": "watchers",
+      "title": "Person",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "birthday": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "deprecated": true,
+            "x-ruleloom-deprecation-reason": "Not kept any more"
+          },
+          "manager": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "birthday": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "manager": {
+                "$ref": "#/items/properties/manager"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "variables": [],
+  "operators": [],
+  "actions": [],
+  "problems": [
+    {
+      "kind": "event",
+      "name": "TicketClosed",
+      "message": "Event 'tickets/TicketClosed' was removed by 'tickets-service' on 2026-12-08.",
+      "scope": "tickets"
+    }
+  ]
+}

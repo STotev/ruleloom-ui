@@ -1,0 +1,280 @@
+{
+  "formatVersion": 1,
+  "timeZone": "UTC",
+  "events": [],
+  "contexts": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "x-ruleloom-context": "order",
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "AwaitingPayment",
+            "Paid",
+            "Shipped"
+          ]
+        },
+        "total": {
+          "type": "number"
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "paymentDueAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "customer": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "email"
+          ]
+        }
+      },
+      "required": [
+        "number",
+        "status",
+        "total",
+        "itemCount",
+        "paymentDueAt",
+        "customer"
+      ]
+    },
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "x-ruleloom-context": "customer",
+      "title": "Customer",
+      "description": "The customer's loyalty profile.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string",
+          "title": "Loyalty tier",
+          "description": "bronze, silver or gold"
+        },
+        "memberSince": {
+          "type": "string",
+          "format": "date",
+          "title": "Member since"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "tier",
+        "memberSince"
+      ]
+    },
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "x-ruleloom-context": "orderHistory",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "placedOn": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "number",
+          "total",
+          "placedOn"
+        ]
+      }
+    }
+  ],
+  "variables": [
+    {
+      "name": "current",
+      "label": "Current state",
+      "description": "The event's subject as it is now. Paths without a '$' read it too.",
+      "previousState": true
+    },
+    {
+      "name": "previous",
+      "label": "Previous state",
+      "description": "The event's subject before the change; null when the event has no previous state.",
+      "previousState": true
+    },
+    {
+      "name": "event",
+      "label": "Event envelope",
+      "description": "The event's id, subject, source, time and metadata.",
+      "previousState": false,
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "eventType": {
+            "type": "string"
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tenant": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "eventId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occurredAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "metadata": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "eventType"
+        ]
+      }
+    }
+  ],
+  "operators": [
+    {
+      "name": "eq",
+      "label": "equals",
+      "description": "True when the two operands are equal: numbers by value, dates as instants, text exactly.",
+      "minOperands": 2,
+      "maxOperands": 2
+    },
+    {
+      "name": "changed",
+      "label": "changed",
+      "description": "True when the path's value differs between the previous and the current state; false when the event has no previous state.",
+      "minOperands": 1,
+      "maxOperands": 1
+    },
+    {
+      "name": "and",
+      "label": "all of",
+      "description": "True when every operand is true.",
+      "minOperands": 1
+    },
+    {
+      "name": "or",
+      "label": "any of",
+      "description": "True when at least one operand is true.",
+      "minOperands": 1
+    },
+    {
+      "name": "not",
+      "label": "not",
+      "description": "True when the operand is false.",
+      "minOperands": 1,
+      "maxOperands": 1
+    },
+    {
+      "name": "gt",
+      "label": "greater than",
+      "description": "True when the first operand is greater than the second.",
+      "minOperands": 2,
+      "maxOperands": 2
+    },
+    {
+      "name": "gte",
+      "label": "greater than or equal to",
+      "description": "True when the first operand is greater than or equal to the second.",
+      "minOperands": 2,
+      "maxOperands": 2
+    },
+    {
+      "name": "lt",
+      "label": "less than",
+      "description": "True when the first operand is less than the second.",
+      "minOperands": 2,
+      "maxOperands": 2
+    },
+    {
+      "name": "lte",
+      "label": "less than or equal to",
+      "description": "True when the first operand is less than or equal to the second.",
+      "minOperands": 2,
+      "maxOperands": 2
+    }
+  ],
+  "actions": [
+    {
+      "name": "loyalty-check",
+      "label": "Loyalty check",
+      "description": "Reports the customer's earlier orders: how many and their total."
+    },
+    {
+      "name": "send-email",
+      "label": "Send email",
+      "description": "Emails a recipient, usually an address from the order or the customer's profile.",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "title": "Recipient",
+            "description": "The email address; pick a path such as Customer.Email."
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          }
+        },
+        "required": [
+          "to",
+          "subject"
+        ]
+      }
+    }
+  ],
+  "problems": []
+}

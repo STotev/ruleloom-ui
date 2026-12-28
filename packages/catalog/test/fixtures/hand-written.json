@@ -1,0 +1,69 @@
+{
+  "generator": "an unknown member",
+  "events": [
+    {
+      "x-ruleloom-event": "Shipped",
+      "x-ruleloom-owner": "an unknown keyword",
+      "deprecated": "yes",
+      "x-ruleloom-deprecation-reason": "Ignored: 'deprecated' isn't true",
+      "$defs": {
+        "address": {
+          "type": ["null", "object"],
+          "title": "Not the field's title",
+          "deprecated": true,
+          "properties": { "city": { "type": "string" } }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "Status": { "type": "string" },
+        "status": { "type": "integer" },
+        "anything": {},
+        "untyped": true,
+        "onlyNull": { "type": "null" },
+        "nullOnlyEnum": { "enum": [null], "type": ["string", "null"] },
+        "codes": { "type": "integer", "enum": [1, 2, null] },
+        "flags": { "type": "array", "items": { "enum": ["Read", "Write"], "title": "Flag" } },
+        "matrix": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+        "untypedList": { "type": "array" },
+        "address": { "$ref": "#/$defs/address", "title": "Ship to", "description": "Where it goes" },
+        "root": { "$ref": "#", "deprecated": true, "x-ruleloom-replaced-by": "address", "x-ruleloom-deprecation-reason": "  " },
+        "maybeNumber": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+        "day": { "type": "string", "format": "date" },
+        "moment": { "type": "string", "format": "date-time" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "required": ["Status", "address", "notAField"],
+      "x-ruleloom-contexts": {
+        "Customer": { "title": "Buyer" },
+        "history": { "x-ruleloom-provider": "ORDERS" },
+        "settings": { "x-ruleloom-provider": "settings", "x-ruleloom-referenced-by": null }
+      },
+      "x-ruleloom-subject": { "x-ruleloom-identity": "number", "x-ruleloom-provider": "orders" },
+      "x-ruleloom-incompatible-changes": [
+        { "path": "customer", "from": "object", "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "Customer.tier", "from": "string", "replacedBy": "customerTier", "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "customer.level", "from": "string", "replacedBy": "customer.rank", "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "customerName", "from": "string", "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "lines", "from": "array", "to": "object", "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "lines[].sku", "from": "string", "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "lines.first", "from": "string", "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "customerName", "from": "integer", "source": "a repeated path", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "bad", "from": "text", "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "bad", "from": "string", "to": null, "source": "shop", "changedAt": "2026-12-08T09:30:00.0000000+00:00" },
+        { "path": "bad", "from": "string", "source": "shop", "changedAt": "yesterday" },
+        "bad"
+      ]
+    },
+    { "x-ruleloom-event": "Shipped", "x-ruleloom-scope": "orders", "type": "object" },
+    { "x-ruleloom-event": "shipped", "x-ruleloom-scope": "billing", "title": "Billing shipped", "type": "object" }
+  ],
+  "contexts": [
+    { "x-ruleloom-context": "customer", "title": "Customer", "type": ["object", "null"], "properties": { "tier": { "enum": ["Silver", "Gold"], "title": "Loyalty tier" } }, "required": ["tier"] },
+    { "x-ruleloom-context": "orders", "type": ["array", "null"], "items": { "type": "object", "properties": { "total": { "type": "number" }, "parent": { "$ref": "#/items" } } } }
+  ],
+  "variables": [{ "name": "current" }, { "name": "event", "previousState": false, "schema": { "properties": {} } }],
+  "operators": [{ "name": "and" }, { "name": "between", "minOperands": 3, "maxOperands": 3, "label": "is between" }],
+  "actions": [{ "name": "notify" }, { "name": "ping", "parameters": { "type": "object" } }],
+  "problems": [{ "kind": "context", "name": "crm" }, { "kind": "event", "name": "Lost", "scope": "orders", "message": "Removed." }]
+}

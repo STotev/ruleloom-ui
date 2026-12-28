@@ -1,0 +1,378 @@
+{
+  "events": [
+    {
+      "eventType": "Shipped",
+      "fields": [
+        {
+          "name": "Status",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "status",
+          "type": "integer",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "anything",
+          "type": "any",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "untyped",
+          "type": "any",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "onlyNull",
+          "type": "any",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "nullOnlyEnum",
+          "type": "string",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "codes",
+          "type": "enum",
+          "nullable": true,
+          "required": false,
+          "enumValues": [
+            "1",
+            "2"
+          ],
+          "fields": []
+        },
+        {
+          "name": "flags",
+          "type": "array",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": [],
+          "items": {
+            "name": "",
+            "type": "enum",
+            "nullable": false,
+            "required": false,
+            "label": "Flag",
+            "enumValues": [
+              "Read",
+              "Write"
+            ],
+            "fields": []
+          }
+        },
+        {
+          "name": "matrix",
+          "type": "array",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": [],
+          "items": {
+            "name": "",
+            "type": "array",
+            "nullable": false,
+            "required": false,
+            "enumValues": [],
+            "fields": [],
+            "items": {
+              "name": "",
+              "type": "number",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            }
+          }
+        },
+        {
+          "name": "untypedList",
+          "type": "array",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": [],
+          "items": {
+            "name": "",
+            "type": "any",
+            "nullable": true,
+            "required": false,
+            "enumValues": [],
+            "fields": []
+          }
+        },
+        {
+          "name": "address",
+          "type": "object",
+          "nullable": true,
+          "required": true,
+          "label": "Ship to",
+          "description": "Where it goes",
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "root",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "deprecation": {
+            "replacedBy": "address"
+          },
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "maybeNumber",
+          "type": "integer",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "day",
+          "type": "date",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "moment",
+          "type": "dateTime",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        }
+      ],
+      "contexts": [
+        {
+          "name": "Customer",
+          "label": "Buyer",
+          "provider": "Customer",
+          "schema": {
+            "name": "customer",
+            "label": "Customer",
+            "isCollection": false,
+            "fields": [
+              {
+                "name": "tier",
+                "type": "enum",
+                "nullable": false,
+                "required": true,
+                "label": "Loyalty tier",
+                "enumValues": [
+                  "Silver",
+                  "Gold"
+                ],
+                "fields": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "history",
+          "provider": "ORDERS",
+          "schema": {
+            "name": "orders",
+            "isCollection": true,
+            "fields": [
+              {
+                "name": "total",
+                "type": "number",
+                "nullable": false,
+                "required": false,
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "parent",
+                "type": "object",
+                "nullable": false,
+                "required": false,
+                "enumValues": [],
+                "fields": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "settings",
+          "provider": "settings"
+        }
+      ],
+      "subject": {
+        "identity": "number",
+        "provider": "orders"
+      },
+      "incompatibleChanges": [
+        {
+          "path": "customer",
+          "from": "object",
+          "source": "shop",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "Customer.tier",
+          "from": "string",
+          "replacedBy": "customerTier",
+          "source": "shop",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "customerName",
+          "from": "string",
+          "source": "shop",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "lines",
+          "from": "array",
+          "to": "object",
+          "source": "shop",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "lines.first",
+          "from": "string",
+          "source": "shop",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        }
+      ]
+    },
+    {
+      "eventType": "Shipped",
+      "scope": "orders",
+      "fields": [],
+      "contexts": [],
+      "incompatibleChanges": []
+    },
+    {
+      "eventType": "shipped",
+      "scope": "billing",
+      "label": "Billing shipped",
+      "fields": [],
+      "contexts": [],
+      "incompatibleChanges": []
+    }
+  ],
+  "contexts": [
+    {
+      "name": "customer",
+      "label": "Customer",
+      "isCollection": false,
+      "fields": [
+        {
+          "name": "tier",
+          "type": "enum",
+          "nullable": false,
+          "required": true,
+          "label": "Loyalty tier",
+          "enumValues": [
+            "Silver",
+            "Gold"
+          ],
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "isCollection": true,
+      "fields": [
+        {
+          "name": "total",
+          "type": "number",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "parent",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "name": "current",
+      "hasPreviousState": false
+    },
+    {
+      "name": "event",
+      "hasPreviousState": false,
+      "fields": []
+    }
+  ],
+  "operators": [
+    {
+      "name": "and",
+      "minOperands": 0
+    },
+    {
+      "name": "between",
+      "label": "is between",
+      "minOperands": 3,
+      "maxOperands": 3
+    }
+  ],
+  "actions": [
+    {
+      "name": "notify"
+    },
+    {
+      "name": "ping",
+      "parameters": []
+    }
+  ],
+  "problems": [
+    {
+      "kind": "context",
+      "name": "crm",
+      "message": ""
+    },
+    {
+      "kind": "event",
+      "name": "Lost",
+      "message": "Removed.",
+      "scope": "orders"
+    }
+  ]
+}

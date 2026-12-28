@@ -1,0 +1,709 @@
+{
+  "timeZone": "Europe/Sofia",
+  "events": [
+    {
+      "eventType": "TicketOpened",
+      "scope": "tickets",
+      "label": "Ticket opened",
+      "description": "Someone opened a ticket.",
+      "deprecation": {
+        "reason": "Use TicketCreated"
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "nullable": true,
+          "required": false,
+          "deprecation": {
+            "reason": "Excludes tax",
+            "replacedBy": "grossAmount"
+          },
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "grossAmount",
+          "type": "number",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "votes",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "severity",
+          "type": "enum",
+          "nullable": false,
+          "required": false,
+          "label": "Severity",
+          "description": "How bad it is.",
+          "enumValues": [
+            "Low",
+            "High"
+          ],
+          "fields": []
+        },
+        {
+          "name": "previousSeverity",
+          "type": "enum",
+          "nullable": true,
+          "required": false,
+          "enumValues": [
+            "Low",
+            "High"
+          ],
+          "fields": []
+        },
+        {
+          "name": "openedAt",
+          "type": "dateTime",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "dueOn",
+          "type": "date",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "at",
+          "type": "string",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "correlation",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "urgent",
+          "type": "boolean",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "origin",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "label": "Where from",
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "city",
+              "type": "string",
+              "nullable": true,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            }
+          ]
+        },
+        {
+          "name": "destination",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "city",
+              "type": "string",
+              "nullable": true,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            }
+          ]
+        },
+        {
+          "name": "ownerEmail",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "plan",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "title",
+              "type": "string",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "steps",
+              "type": "array",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": [],
+              "items": {
+                "name": "",
+                "type": "object",
+                "nullable": false,
+                "required": false,
+                "enumValues": [],
+                "fields": [
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "nullable": false,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  },
+                  {
+                    "name": "steps",
+                    "type": "array",
+                    "nullable": false,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": [],
+          "items": {
+            "name": "",
+            "type": "string",
+            "nullable": false,
+            "required": false,
+            "enumValues": [],
+            "fields": []
+          }
+        },
+        {
+          "name": "labels",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "extra",
+          "type": "any",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        }
+      ],
+      "contexts": [
+        {
+          "name": "owner",
+          "label": "Owner",
+          "description": "Who handles it.",
+          "provider": "person",
+          "referencedBy": "ownerEmail",
+          "schema": {
+            "name": "person",
+            "label": "Person",
+            "isCollection": false,
+            "fields": [
+              {
+                "name": "email",
+                "type": "string",
+                "nullable": false,
+                "required": false,
+                "label": "Email",
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "birthday",
+                "type": "date",
+                "nullable": true,
+                "required": false,
+                "deprecation": {
+                  "reason": "Not kept any more"
+                },
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "manager",
+                "type": "object",
+                "nullable": true,
+                "required": false,
+                "enumValues": [],
+                "fields": [
+                  {
+                    "name": "email",
+                    "type": "string",
+                    "nullable": false,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  },
+                  {
+                    "name": "birthday",
+                    "type": "date",
+                    "nullable": true,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  },
+                  {
+                    "name": "manager",
+                    "type": "object",
+                    "nullable": true,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "watchers",
+          "provider": "watchers",
+          "schema": {
+            "name": "watchers",
+            "label": "Person",
+            "isCollection": true,
+            "fields": [
+              {
+                "name": "email",
+                "type": "string",
+                "nullable": false,
+                "required": false,
+                "label": "Email",
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "birthday",
+                "type": "date",
+                "nullable": true,
+                "required": false,
+                "deprecation": {
+                  "reason": "Not kept any more"
+                },
+                "enumValues": [],
+                "fields": []
+              },
+              {
+                "name": "manager",
+                "type": "object",
+                "nullable": true,
+                "required": false,
+                "enumValues": [],
+                "fields": [
+                  {
+                    "name": "email",
+                    "type": "string",
+                    "nullable": false,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  },
+                  {
+                    "name": "birthday",
+                    "type": "date",
+                    "nullable": true,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  },
+                  {
+                    "name": "manager",
+                    "type": "object",
+                    "nullable": true,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "site",
+          "provider": "crm",
+          "referencedBy": {
+            "country": "origin.country",
+            "city": "origin.city"
+          }
+        }
+      ],
+      "subject": {
+        "identity": {
+          "id": "id",
+          "correlation": "correlation"
+        }
+      },
+      "source": "tickets-service",
+      "publishedAt": "2026-12-08T09:30:00.0000000+00:00",
+      "incompatibleChanges": [
+        {
+          "path": "cost",
+          "from": "number",
+          "source": "tickets-service",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "votes",
+          "from": "integer",
+          "to": "string",
+          "source": "tickets-service",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        },
+        {
+          "path": "site",
+          "from": "object",
+          "source": "tickets-service",
+          "changedAt": "2026-12-08T09:30:00.0000000+00:00"
+        }
+      ]
+    },
+    {
+      "eventType": "TicketClosed",
+      "scope": "tickets",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "cost",
+          "type": "number",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "votes",
+          "type": "integer",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "site",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "country",
+              "type": "string",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "city",
+              "type": "string",
+              "nullable": true,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            }
+          ]
+        },
+        {
+          "name": "ownerEmail",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        }
+      ],
+      "contexts": [],
+      "source": "tickets-service",
+      "publishedAt": "2026-12-01T09:30:00.0000000+00:00",
+      "removedAt": "2026-12-08T09:30:00.0000000+00:00",
+      "incompatibleChanges": []
+    },
+    {
+      "eventType": "PayloadReceived",
+      "fields": [
+        {
+          "name": "score",
+          "type": "number",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "quantity",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "data",
+          "type": "any",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "a/b~c",
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "title",
+              "type": "string",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "steps",
+              "type": "array",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": [],
+              "items": {
+                "name": "",
+                "type": "object",
+                "nullable": false,
+                "required": false,
+                "enumValues": [],
+                "fields": [
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "nullable": false,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  },
+                  {
+                    "name": "steps",
+                    "type": "array",
+                    "nullable": false,
+                    "required": false,
+                    "enumValues": [],
+                    "fields": []
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "contexts": [],
+      "incompatibleChanges": []
+    }
+  ],
+  "contexts": [
+    {
+      "name": "person",
+      "label": "Person",
+      "isCollection": false,
+      "fields": [
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "label": "Email",
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "birthday",
+          "type": "date",
+          "nullable": true,
+          "required": false,
+          "deprecation": {
+            "reason": "Not kept any more"
+          },
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "manager",
+          "type": "object",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "email",
+              "type": "string",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "birthday",
+              "type": "date",
+              "nullable": true,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "manager",
+              "type": "object",
+              "nullable": true,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "watchers",
+      "label": "Person",
+      "isCollection": true,
+      "fields": [
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "required": false,
+          "label": "Email",
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "birthday",
+          "type": "date",
+          "nullable": true,
+          "required": false,
+          "deprecation": {
+            "reason": "Not kept any more"
+          },
+          "enumValues": [],
+          "fields": []
+        },
+        {
+          "name": "manager",
+          "type": "object",
+          "nullable": true,
+          "required": false,
+          "enumValues": [],
+          "fields": [
+            {
+              "name": "email",
+              "type": "string",
+              "nullable": false,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "birthday",
+              "type": "date",
+              "nullable": true,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            },
+            {
+              "name": "manager",
+              "type": "object",
+              "nullable": true,
+              "required": false,
+              "enumValues": [],
+              "fields": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": [],
+  "operators": [],
+  "actions": [],
+  "problems": [
+    {
+      "kind": "event",
+      "name": "TicketClosed",
+      "message": "Event 'tickets/TicketClosed' was removed by 'tickets-service' on 2026-12-08.",
+      "scope": "tickets"
+    }
+  ]
+}

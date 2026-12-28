@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  # Opens the release PR, and tags and creates the GitHub release when it's merged.
+  release-please:
+    name: Release Please
+    runs-on: ubuntu-latest
+    outputs:
+      # Outputs are named after the package's path in release-please-config.json.
+      catalog_released: ${{ steps.release.outputs['packages/catalog--release_created'] }}
+      catalog_tag: ${{ steps.release.outputs['packages/catalog--tag_name'] }}
+    steps:
+      # release-type and versioning rules are in release-please-config.json
+      - uses: googleapis/release-please-action@v5
+        id: release
+
+  # Runs only when merging the release PR created a release, and waits for approval in the npm environment. It lives in
+  # this workflow because a release created with GITHUB_TOKEN doesn't trigger other workflows; npm's trusted publisher
+  # for the package names this file and that environment.
+  publish-catalog:
+    name: Publish @ruleloom/catalog to npm
+    needs: release-please
+    if: ${{ needs.release-please.outputs.catalog_released == 'true' }}
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # OIDC token for npm trusted publishing, which also adds provenance
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.catalog_tag }}
+
+      # The pnpm version comes from package.json's packageManager.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm test
+
+      # npm rather than pnpm: its CLI is the one npm documents for trusted publishing. prepack builds the package.
+      - name: Publish
+        working-directory: packages/catalog
+        run: npm publish
