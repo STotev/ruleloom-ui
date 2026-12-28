@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a reproducible bug in a ruleloom-ui package
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, please search existing issues to avoid duplicates.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal code or steps to reproduce the issue.
+      placeholder: |
+        1. Read this catalog document ...
+        2. Call findEvent(...)
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: input
+    id: package
+    attributes:
+      label: Package and version
+      placeholder: e.g. @ruleloom/catalog 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: ruleloom
+    attributes:
+      label: RuleLoom version
+      description: The version of RuleLoom that serves the catalog.
+      placeholder: e.g. 0.10.0
+    validations:
+      required: true
+
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime
+      placeholder: e.g. Chrome 140, Node 26
+    validations:
+      required: false

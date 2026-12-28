@@ -25,6 +25,8 @@ pnpm build
 ```
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org); release-please makes the releases from them.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change, and [AGENTS.md](AGENTS.md) for the boundaries that people
+and coding agents work within.
 
 ## License
 
