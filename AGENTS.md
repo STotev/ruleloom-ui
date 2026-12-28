@@ -71,8 +71,9 @@ on what to change. Confirm intent before removing or changing an export.
 - Deterministic: no network, no current time.
 - Run focused tests during development, for example
   `pnpm --filter @ruleloom/catalog exec vitest run test/catalog.test.ts`, and confirm the expected tests ran. On
-  the final diff run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` ([CI](.github/workflows/ci.yml)
-  runs the same), and `npm pack --dry-run` in the package when its exports or published files change.
+  the final diff run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm check-package`
+  ([CI](.github/workflows/ci.yml) runs the same), and `npm pack --dry-run` in the package when its exports or published
+  files change.
 - Require tests for changed behavior. Report actual results, baseline failures and skipped checks.
 
 ## Delivery

@@ -38,3 +38,7 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      # After the build: checks the exports and types of what would be published.
+      - name: Check packages
+        run: pnpm check-package

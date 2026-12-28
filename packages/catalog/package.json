@@ -2,7 +2,20 @@
   "name": "@ruleloom/catalog",
   "version": "0.0.0",
   "description": "Reads a RuleLoom catalog for rule-authoring UIs, without a framework or JSON Schema.",
+  "keywords": [
+    "ruleloom",
+    "rules",
+    "rule-engine",
+    "business-rules",
+    "catalog",
+    "forms",
+    "headless",
+    "typescript"
+  ],
   "license": "MIT",
+  "author": "Stefan Totev",
+  "homepage": "https://github.com/STotev/ruleloom-ui/tree/main/packages/catalog#readme",
+  "bugs": "https://github.com/STotev/ruleloom-ui/issues",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/STotev/ruleloom-ui.git",
@@ -26,6 +39,7 @@
     "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "prepack": "pnpm build"
+    "prepack": "pnpm build",
+    "check-package": "publint --strict && attw --pack . --profile esm-only"
   }
 }

@@ -39,6 +39,7 @@ pnpm lint        # pnpm format fixes what it can
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm check-package   # after the build: the exports and types of what would be published
 ```
 
 One package, or one test file:

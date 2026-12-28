@@ -56,6 +56,7 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm check-package
 npm pack --dry-run
 ```
 
