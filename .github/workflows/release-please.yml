@@ -9,26 +9,25 @@ permissions:
   pull-requests: write
 
 jobs:
-  # Opens the release PR, and tags and creates the GitHub release when it's merged.
+  # Opens the release PR, and tags and creates the GitHub release when it's merged. All packages share one version
+  # and one release (release-please-config.json).
   release-please:
     name: Release Please
     runs-on: ubuntu-latest
     outputs:
-      # Outputs are named after the package's path in release-please-config.json.
-      catalog_released: ${{ steps.release.outputs['packages/catalog--release_created'] }}
-      catalog_tag: ${{ steps.release.outputs['packages/catalog--tag_name'] }}
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      # release-type and versioning rules are in release-please-config.json
       - uses: googleapis/release-please-action@v5
         id: release
 
   # Runs only when merging the release PR created a release, and waits for approval in the npm environment. It lives in
-  # this workflow because a release created with GITHUB_TOKEN doesn't trigger other workflows; npm's trusted publisher
-  # for the package names this file and that environment.
-  publish-catalog:
-    name: Publish @ruleloom/catalog to npm
+  # this workflow because a release created with GITHUB_TOKEN doesn't trigger other workflows; each package's trusted
+  # publisher on npmjs.com names this file and that environment.
+  publish:
+    name: Publish to npm
     needs: release-please
-    if: ${{ needs.release-please.outputs.catalog_released == 'true' }}
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -37,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.release-please.outputs.catalog_tag }}
+          ref: ${{ needs.release-please.outputs.tag_name }}
 
       # The pnpm version comes from package.json's packageManager.
       - uses: pnpm/action-setup@v6
@@ -54,7 +53,13 @@ jobs:
       - name: Test
         run: pnpm test
 
-      # npm rather than pnpm: its CLI is the one npm documents for trusted publishing. prepack builds the package.
+      # pnpm packs, so that a dependency on another package of this workspace gets the released version (prepack builds).
+      # npm publishes, because its CLI is the one npm documents for trusted publishing. Packages go in dependency order.
+      - name: Pack
+        run: pnpm --filter "./packages/*" exec pnpm pack --pack-destination "$RUNNER_TEMP/packages"
+
       - name: Publish
-        working-directory: packages/catalog
-        run: npm publish
+        run: |
+          for package in catalog; do
+            npm publish "$RUNNER_TEMP"/packages/ruleloom-"$package"-*.tgz
+          done

@@ -64,7 +64,7 @@ pnpm --filter @ruleloom/catalog exec vitest run test/catalog.test.ts
 
 We follow [Conventional Commits](https://www.conventionalcommits.org/). PRs are squash-merged, so
 the **PR title** becomes the commit on `main` and must be a Conventional Commit — release-please
-uses it to pick the next version and write the package's `CHANGELOG.md` entry (don't edit the changelog by
+uses it to pick the next version and write the `CHANGELOG.md` entry (don't edit the changelog by
 hand). `feat:` and `fix:` appear in the changelog; `docs:`, `test:`, `refactor:`, `ci:`, `chore:`
 do not. Use `feat!:` / `fix!:` in the PR title for breaking API changes.
 

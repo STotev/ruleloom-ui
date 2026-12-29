@@ -69,7 +69,8 @@ More in the [package's README](packages/catalog).
 ## Status
 
 **Pre-release.** The packages read catalog format version 1, as served by RuleLoom 0.10. The [roadmap](docs/roadmap.md)
-has the plan: the catalog package first, then the forms, then the Angular adapter.
+has the plan: the catalog package first, then the forms, then the Angular adapter. The [vision](docs/vision.md) has the layers and
+the decisions behind them.
 
 ## Development
 

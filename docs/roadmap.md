@@ -1,73 +1,79 @@
-# RuleLoom front-end SDK: findings, plan and roadmap
+# ruleloom-ui roadmap
 
-## What RuleLoom says today
+**Last reviewed**: 2026-12-28
 
-- No SDK exists or is designed. `docs/vision.md` only says the rule-authoring UI is "a separate project" on top of the REST API.
-- The whole front-end contract is two endpoints from `MapRuleLoom`: `GET {prefix}/catalog?scope=` and `POST {prefix}/validate`.
-- The catalog document (format version 1) holds events and contexts as JSON Schema 2020-12 with `x-ruleloom-*` keywords, plus variables, operators, actions with parameter schemas, the time zone and problems.
-- Rule storage is the app's (RuleLoom's own is 1.x), so the SDK never saves rules; it hands back rule JSON.
-- "Smart forms" are rule-authoring forms, and the authors are the application's own users (not developers): they pick an event, build a condition, and fill in action parameters (mostly emails) and a schedule. So the forms show labels and descriptions, never raw paths or operator names.
+The single overview of what has been built, what is next, and what is planned but not yet scheduled. Details live in
+GitHub issues and, once there are any, in `specs/`; this page links to them rather than repeating them. What the
+packages are for, how they're layered and why is in [`vision.md`](vision.md).
 
-## What a form needs and RuleLoom doesn't give (gaps)
+## How work is planned
 
-1. **Operator operands aren't described.** Only name, label and operand counts. A form can't tell that `and` takes conditions, `changed` takes one path, or `gt` fits numbers and dates. The roadmap's "typed operands" note covers it but isn't scheduled.
-2. **Validation errors have no code**, only `path` and `message`, so a UI can't localise or react to them.
-3. **No machine-readable contract** (JSON Schema or OpenAPI) for rule JSON, the catalog document or the validate response. TypeScript types must be written by hand and can drift.
-4. **No shared fixtures** that a second implementation can test against.
-5. **Enum values have no labels**, and per-event overrides of context fields are parked.
-6. **Collection contexts** (`type: array`) are in the catalog, but rules can't read into a list (list operations are 1.x). Not a RuleLoom gap: the SDK hides them from path pickers.
-7. **No authoring sample.** The ASP.NET Core sample's page never reads the catalog.
-8. Fixed vocabulary lives only in prose: schedule modes and units, path syntax (`$current`, `$previous`, `$event`, `@context`, reserved `#` `[` `]`), case-insensitive names, `{ "$path": ... }` parameters.
+**PRD → deliverable issues → spec → implementation** (see [`AGENTS.md`](../AGENTS.md#planning-flow)). Work is referred
+to by issue number once it has one. The repository setup and the first catalog work below were done before that flow
+was in place, directly on `main`.
 
-## Recommended shape
+## Releases
 
-- **One repository, several npm packages**, not one repository per layer. The layers change together whenever the catalog format changes, and one repo means one CI, one release flow and one fixture set. The dependency chain you described stays, as packages.
-- **Name:** `ruleloom-ui` for the repository (it holds more than an SDK, and it's TypeScript, so not `-js`). Packages: `@ruleloom/catalog`, `@ruleloom/forms`, `@ruleloom/angular`.
-- `@ruleloom/catalog` (the SDK; no dependencies, no DOM):
-  - types for the catalog document, rule JSON and validate response
-  - a catalog model: events by (scope, event type), field trees with labels and types, contexts resolved through their provider, variables, operators, actions
-  - paths: parse, format, resolve ignoring case, list the paths an event's rules can read
-  - a client with an injectable `fetch`: `getCatalog(scope)`, `validate(rule)`
-  - a built-in table for the nine built-in operators, until gap 1 is closed
-- `@ruleloom/forms` (headless; no framework):
-  - an immutable rule draft with edit operations (add condition, set operand, add action, set schedule)
-  - descriptors for each node: which paths, operators and value editor (text, number, boolean, date, date-time, enum, path) to offer
-  - action parameter forms from the parameter schema, each value or `$path`
-  - server errors attached to nodes by their path (`$.condition.operands[0].path`)
-  - a `subscribe` / `getSnapshot` store, which React, Angular signals, Vue and Svelte all bind to in a few lines
-- `@ruleloom/angular`: a thin service exposing the store as signals, plus an unstyled demo. It proves the core is agnostic; React and others can follow or come from other authors.
-- **The server stays the validator.** The SDK does only cheap local checks (operand counts, unknown paths, required parameters) for instant feedback.
+Nothing is released or published to npm yet. **All packages share one version** and are released together, as Angular's
+are: one release PR, one tag (`v0.1.0`), one changelog. A package that joins later starts at the version the others
+have. Each release states the catalog format version it reads.
 
-## Changes in RuleLoom (small, additive, none blocks SDK 0.1)
+## ✅ Done
 
-- Operand metadata on `CatalogOperator`: operand kind and accepted field types (gap 1).
-- An error `code` on `RuleValidationError` (gap 2).
-- Fixtures exported from RuleLoom's tests: catalogs, valid and invalid rules, expected validate results (gaps 3 and 4).
-- Vision and roadmap updated to name the SDK; later, the sample page uses it (gap 7).
+- **Repository**: pnpm workspace, strict TypeScript, Biome, Vitest, CI, release-please, the agent workflow, Dependabot,
+  the PR title check and the package check (`pnpm check-package`).
+- **Publishing**: the `@ruleloom` organisation on npm, the `npm` environment on GitHub with a required reviewer, and a
+  publish job in the release workflow that uses npm trusted publishing.
+- **`@ruleloom/catalog`, types and model**: the wire types (`CatalogDocument`, `RuleDefinition`,
+  `RuleValidationResponse`), `readCatalog` for format version 1, and `findEvent`, `findByName` and `findField`, which
+  match names as RuleLoom does. It follows RuleLoom 0.10.0, including deprecation and incompatible changes.
+- **Fixtures**: catalog documents and validate responses from RuleLoom's ASP.NET Core sample, and documents made for
+  this package with what RuleLoom's own reader makes of them ([how they were made](../packages/catalog/test/fixtures/README.md)).
 
-## Roadmap (about ten PRs, three pre-releases)
+## 🎯 Milestones
 
-- **0.1 catalog** (3 PRs): repository setup (folder renamed to `ruleloom-ui`, pnpm workspace, TypeScript, Vitest, release-please as in RuleLoom); types and catalog model; paths, client and fixtures.
-- **0.2 forms** (3 PRs): rule draft and edit operations; descriptors and parameter forms; validation mapping and the store.
-- **0.3 angular** (2 PRs): signals adapter; demo against the ASP.NET Core sample.
-- **RuleLoom side** (3 PRs, tracked in RuleLoom issue #208): first, a docs PR adding these items to `docs/roadmap.md` (and naming `ruleloom-ui` in `docs/vision.md`); then, any time before 0.3: operand metadata and error codes; fixtures export. The SDK then drops its built-in operator table for catalog data.
-- **1.0** with RuleLoom 1.0, once catalog format version 1 is promised stable. Each release states the format version it reads.
+Each milestone adds a package. The packages build on each other, so they come in this order.
 
-## Open questions (worth a grilling round)
+| Milestone               | Contents                                                                                                                                                                                                                                                                                                               | Notes                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **0.1: catalog** (next) | **Paths**: parse, format, resolve ignoring case, list the paths an event's rules can read. **Client** with an injectable `fetch`: `getCatalog(scope)`, `validate(rule)`. A **table for the nine built-in operators**, until RuleLoom describes operands                                                                | One PR is left. Then the first publish, by hand (below)                                      |
+| **0.2: forms**          | An immutable **rule draft** with edit operations (add a condition, set an operand, add an action, set a schedule). **Descriptors** for each node: the paths, operators and value editor to offer. **Action parameter forms** from the parameter schema. **Server errors** attached to nodes by their path. A **store** | About three PRs: draft and operations; descriptors and parameter forms; errors and the store |
+| **0.3: angular**        | A service exposing the store as **signals**, and an unstyled **demo** against RuleLoom's ASP.NET Core sample                                                                                                                                                                                                           | About two PRs. Proves the forms need no framework; React and others can follow               |
+| **1.0**                 | With RuleLoom 1.0, once catalog format version 1 is promised stable                                                                                                                                                                                                                                                    |                                                                                              |
 
-- Decided: one kind of form, rule authoring, for the application's users.
-- Decided: the folder and repository become `ruleloom-ui`.
-- The `@ruleloom` npm scope looks free: reserve it before the first PR by creating a free npm organisation named `ruleloom` (npmjs.com, Add Organization, public packages only). You do this; it needs your npm account.
-- Decided: Angular is the reference adapter.
-- Operand metadata in RuleLoom first, or SDK 0.1 with the built-in table?
-- Decided: collection contexts and list fields are left out of path pickers. Example: `@orderHistory` (Earlier orders) is a list, so `@orderHistory.Total` reads as null in a rule; RuleLoom's guide says collections are for actions. The schema is enough: `type: array` tells the SDK to hide it.
+### Next: 0.1
 
-## Status (2026-12-28)
+- Paths and the client, as above.
+- A note for the client: RuleLoom returns the validate response with the host's HTTP JSON options, so a custom naming
+  policy may change its property names. Read in RuleLoom's code, not tested.
+- **Before the first publish**: publish `@ruleloom/catalog` once by hand, then set its trusted publisher on npmjs.com
+  (owner `STotev`, repository `ruleloom-ui`, workflow `release-please.yml`, environment `npm`). After that, merging a
+  release PR publishes, once approved.
 
-- Done, uncommitted on `feat/catalog-package`: repository setup and `@ruleloom/catalog` types and model (0.1, PRs 1 and 2). Lint, typecheck, 49 tests and build pass.
-- Next: 0.1 PR 3 (paths, client). Note for the client: the validate response is returned with the host's HTTP JSON options, so a custom naming policy may change its property names (read in the code, not tested).
-- The model follows RuleLoom 0.10.0 (released 2026-12-27), which adds deprecation and incompatible-change keywords at format version 1. Its last feature, publishing schemas over HTTP (`MapRuleLoomReceiver`), is between services and changes nothing the catalog endpoint serves: the sample's catalog at 0.10.0 is identical to the fixtures.
-- Fixtures came from the running ASP.NET Core sample and from a throwaway C# generator that wasn't kept; RuleLoom issue #208 (outcome D) should replace it.
-- The folder is renamed to `ruleloom-ui`.
-- Before the first publish (held until 0.1.0, after PR 3): publish `@ruleloom/catalog` once by hand, then set its trusted publisher on npmjs.com (workflow `release-please.yml`, environment `npm`) and create the `npm` environment on GitHub with a required reviewer. The publish job is in the release workflow.
-- Needs pnpm 12 installed (`npm install -g pnpm`); Corepack 0.34 fails on it.
+## In RuleLoom
+
+What these packages need from RuleLoom is tracked in [RuleLoom #208](https://github.com/STotev/RuleLoom/issues/208).
+All of it is additive at format version 1, and none of it blocks 0.1.
+
+| Outcome                                                           | What changes here when it lands                                  | Wanted by |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------- | --------- |
+| A: RuleLoom's roadmap and vision name `ruleloom-ui`               | Nothing                                                          | Any time  |
+| B: operators describe their operands (kind, accepted field types) | The built-in operator table goes; custom operators work in forms | 0.3       |
+| C: validation errors carry a stable `code`                        | Forms can translate errors and react to one kind                 | 0.3       |
+| D: fixtures generated or checked by RuleLoom's tests              | They replace the fixtures here, whose generator wasn't kept      | 1.0       |
+
+## 📋 Backlog — not yet scheduled
+
+- **Adapters for other frameworks** (React, Vue, Svelte): the store's `subscribe` / `getSnapshot` is what they bind to.
+  They can come from other authors.
+- **Labels for enum values** and **per-event overrides of context fields**: both need RuleLoom first, where they're
+  parked.
+- **Reading into collections**: when RuleLoom gets list operations (1.x), path pickers can offer collection contexts
+  and list fields.
+- **RuleLoom's sample page built with these packages**, in RuleLoom's repository.
+- **A documentation site**, together with RuleLoom's.
+
+## Open questions
+
+- Whether the built-in operator table belongs in `@ruleloom/catalog` in 0.1, as planned, or with the descriptors in
+  `@ruleloom/forms`, the first thing that uses it.

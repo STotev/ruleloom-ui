@@ -3,7 +3,10 @@
   "release-type": "node",
   "bump-minor-pre-major": true,
   "initial-version": "0.1.0",
+  "include-component-in-tag": false,
   "packages": {
-    "packages/catalog": {}
+    ".": {
+      "extra-files": [{ "type": "json", "path": "packages/catalog/package.json", "jsonpath": "$.version" }]
+    }
   }
 }

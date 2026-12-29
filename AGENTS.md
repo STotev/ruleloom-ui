@@ -17,7 +17,7 @@ applicable decisions. Load references as needed.
   Never edit directly on main, discard others' work or force-push.
 - The issue defines the outcome. Read relevant comments and the applicable spec (`docs/specs/`) and ADRs
   (`docs/adr/`); each folder starts with its first document. Check for later accepted decisions superseding older
-  ones. Tests and code show current behavior. The [roadmap](docs/roadmap.md) does not expand scope. Use RuleLoom's
+  ones. Tests and code show current behavior. The [roadmap](docs/roadmap.md) and [vision](docs/vision.md) do not expand scope. Use RuleLoom's
   [glossary](https://github.com/STotev/RuleLoom/blob/main/GLOSSARY.md) terminology.
 - Decide reversible implementation details yourself. Escalate unresolved changes to acceptance criteria,
   architecture, exports, the wire types, dependencies or observable behavior before making them.
@@ -34,7 +34,7 @@ requirement. Avoid unrelated cleanup and speculative support for future releases
   table) needs an accepted decision and is removed when RuleLoom provides the data.
 - **Layers.** `@ruleloom/catalog` reads the catalog and holds the wire types: no dependencies, no DOM, no framework.
   `@ruleloom/forms` (planned) is headless form state on the catalog, without a framework. `@ruleloom/angular`
-  (planned) and other adapters bind the forms to a framework. Dependencies point only that way.
+  (planned) and other adapters bind the forms to a framework. Dependencies point only that way. See the [vision](docs/vision.md).
 - **The server validates.** Local checks are only cheap ones for instant feedback. The packages never save rules;
   they hand rule JSON back to the application.
 - **The catalog is plain, readonly data.** `undefined` means "not described" and an empty list means "none"; keep the
@@ -80,8 +80,10 @@ on what to change. Confirm intent before removing or changing an export.
 
 - Use feat/, fix/, refactor/, test/, chore/ or docs/ branches. Keep authorized commits focused and conventional.
   PRs target main using the [template](.github/PULL_REQUEST_TEMPLATE.md). The squash title drives release-please.
-  Mark breaking titles with ! (for example `feat!:`) and document migration. Leave each package's `CHANGELOG.md`,
-  its version and `.release-please-manifest.json` to release automation.
+  Mark breaking titles with ! (for example `feat!:`) and document migration. All packages share one version
+  and are released together: leave `CHANGELOG.md`, the `version` in every `package.json` and
+  `.release-please-manifest.json` to release automation. A new package is added to `extra-files` in
+  `release-please-config.json` and to the publish step of the release workflow.
 - Update affected READMEs and examples. Record agreed design changes in the spec. The coordinator maintains
   roadmap status. Change these instructions only for durable policy or boundary changes.
 - Follow the requested delivery mode. Reserve merges, releases and publishing to npm for the maintainer.
